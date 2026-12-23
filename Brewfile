@@ -1,5 +1,5 @@
 # Taps
-tap "koekeishiya/formulae"
+tap "asmvik/formulae"
 
 # Mac App Store
 mas "Pandan", id: 1569600264
@@ -28,8 +28,8 @@ brew "tmux"
 brew "wallpaper"
 
 # Window management
-brew "skhd"
-brew "yabai"
+brew "asmvik/formulae/skhd", trusted: true
+brew "asmvik/formulae/yabai", trusted: true
 
 # Node / JS
 brew "node@22"
