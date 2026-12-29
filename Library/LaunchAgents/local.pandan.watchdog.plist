@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.pandan.watchdog</string>
+  <key>StartInterval</key>
+  <integer>60</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string><![CDATA[
+app=/Applications/Pandan.app
+[ -x "$app/Contents/MacOS/Pandan" ] || exit 0
+/usr/bin/pgrep -x -u "$(/usr/bin/id -u)" Pandan >/dev/null
+case $? in
+  0) exit 0 ;;
+  1) exec /usr/bin/open -g "$app" ;;
+  *) exit 1 ;;
+esac
+]]></string>
+  </array>
+</dict>
+</plist>
